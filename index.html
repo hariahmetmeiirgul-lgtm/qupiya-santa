@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Құпия Санта жеребесі</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Құпия Санта жеребесі">
+<meta property="og:description" content="Кімге сыйлық дайындайтыныңды біл">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#b81f2d,#6d101c);--far:light-dark(#cf4650,#84202b);--snow:light-dark(#fff,#1d1416);--ink:light-dark(#2b0d11,#fbeeee);--soft:light-dark(#6b4549,#d3b3b6);--line:light-dark(#a58084,#8a6468);--act:light-dark(#b81f2d,#ffd166);--on:light-dark(#fff,#2b0d11)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;position:relative;padding:clamp(24px,5vw,52px) 16px 26px;overflow:hidden}
+header>*{position:relative;max-width:940px;margin-inline:auto}
+header>svg{position:absolute;inset:auto 0 -2px;width:100%;height:62%;max-width:none}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:800;margin:0 auto 10px;text-wrap:balance}
+#msg{margin-block:0;max-width:940px;min-height:3em}
+#gifts{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px 12px;margin-top:22px}
+.g{flex:0 0 calc((100% - 48px)/5);background:none;border:0;padding:0;font:inherit;color:#2b0d11;cursor:pointer;border-radius:12px}
+.g svg{display:block;width:100%;height:auto;overflow:visible}
+.g .lid{transition:transform .35s;transform-origin:140px 60px}
+.g.open .lid{transform:translate(8px,-16px) rotate(14deg)}
+.g:enabled:hover .lid{transform:translateY(-7px)}
+.g.open:enabled:hover .lid{transform:translate(8px,-20px) rotate(17deg)}
+.g:disabled{cursor:default}
+.g b,.g small{display:block;overflow-wrap:anywhere}
+.g b{background:#fff;border:2px solid #2b0d11;border-radius:8px;padding:5px 8px;font-weight:500;font-size:16px;line-height:1.25}
+.g small{font-size:14px;line-height:1.3;background:var(--snow);color:var(--ink);border-radius:6px;padding:2px 4px;margin-top:4px}.g small:empty{visibility:hidden}
+main{max-width:972px;margin:auto;padding:22px 16px 56px}
+h2{font-size:24px;line-height:1.2;margin:0 0 14px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 16px}
+label{font-weight:500;font-size:15px;display:block}
+input,textarea{display:block;width:100%;height:48px;margin-top:4px;border:2px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;padding:0 12px}
+.btn{min-height:50px;border:2px solid var(--act);border-radius:10px;background:var(--act);color:var(--on);font:800 17px/1.2 Rubik,system-ui,sans-serif;padding:10px 22px;cursor:pointer}
+.alt{background:transparent;color:var(--act)}
+:focus-visible{outline:3px solid #ffd166;outline-offset:3px;box-shadow:0 0 0 3px #2b0d11}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+textarea{height:190px;padding:10px 12px;font-size:16px;line-height:1.4;text-align:start;resize:vertical;overflow-wrap:anywhere}a.btn{display:inline-grid;place-items:center;text-decoration:none}#code{margin-bottom:44px}#after{margin-bottom:44px}
+#cerr,#err{color:var(--act);font-weight:500;margin:14px 0 0}
+p{max-width:62ch}
+dialog{border:0;border-radius:18px;background:var(--snow);color:var(--ink);width:min(440px,calc(100% - 32px));padding:28px 24px;text-align:center}
+dialog::backdrop{background:#3a060eee}
+dialog h2{overflow-wrap:anywhere}dialog p{margin:0 auto 8px}dialog .row{justify-content:center}
+#who{font-size:clamp(32px,9vw,46px);line-height:1.1;font-weight:800;color:var(--act);overflow-wrap:anywhere;margin:6px auto 14px}
+@media(max-width:560px){.g{flex-basis:30%}.g b{font-size:15px;padding:4px}}
+@media(prefers-reduced-motion:reduce){.g .lid{transition:none}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 120Q200 10 430 90T860 60T1200 100V300H0Z"/><path fill="var(--snow)" d="M0 190Q260 120 560 170T1200 150V300H0Z"/></svg>
+<h1>Құпия Санта жеребесі</h1>
+<p id="msg" role="status"></p>
+<div id="gifts"></div>
+</header>
+<main>
+<section id="after" hidden>
+<h2 id="count"></h2>
+<p>Әр қорапты басып, хабарламаны иесіне жібер. Ол сілтемені өз телефонында ашады, ал кімге кім түскені саған көрінбейді. Өз қорабыңды осы телефоннан аш.</p>
+<div class="row"><button class="btn alt" id="again">Жаңа жеребе</button><button class="btn" id="yes" hidden>Иә, нәтижені өшіру</button><button class="btn alt" id="no" hidden>Жоқ, қалдыру</button></div>
+</section>
+<form id="code" autocomplete="off">
+<h2>Саған хабарлама келді ме?</h2>
+<label for="cin">Келген хабарламаны түгел осында қой<input id="cin" placeholder="Сілтеме немесе код" autocapitalize="off" spellcheck="false"></label>
+<p id="cerr" role="alert" hidden></p>
+<div class="row"><button class="btn">Кімге сыйлайтынымды көру</button></div>
+</form>
+<form id="form" autocomplete="off">
+<h2>Жеребені ұйымдастыру</h2>
+<div class="f" id="fields"></div>
+<p id="err" role="alert" hidden></p>
+<div class="row"><button class="btn alt">Жеребе тастау</button></div>
+</form>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+<h2 id="dt"></h2>
+<div id="ask"><p id="q"></p><textarea id="text" readonly aria-label="Жіберілетін хабарлама"></textarea>
+<div class="row"><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp-пен жіберу</a><button class="btn alt" id="copy">Көшіру</button><button class="btn alt" id="show">Бұл менің қорабым</button><button class="btn alt" id="back">Артқа</button></div></div>
+<div id="res" hidden><p>Сен сыйлық дайындайтын адам:</p><p id="who"></p><p id="bud"></p><div class="row"><button class="btn" id="hide">Жасыру</button></div></div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='qupiya-santa-5';
+const C=[['#ffd166','#d9a52f','#b81f2d'],['#1f6f8b','#15526a','#ffffff'],['#fff3e6','#e0c7b4','#1f6f8b'],['#f28b50','#c9662f','#fff3e6'],['#7a2850','#561737','#ffd166']];
+const URL_=location.href.split('#')[0];
+let S={names:['Дина','Мико','Баршагүл мамам','Тоғжан','Фатима'],budget:'',to:null,seen:[0,0,0,0,0],sent:[0,0,0,0,0]},cur=-1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const ok=d=>d&&Array.isArray(d.names)&&d.names.length===5&&Array.isArray(d.seen);
+// Uniform random integer below n, without modulo bias
+const rnd=n=>{const a=new Uint32Array(1),m=2**32-2**32%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+// Shuffle until nobody has themselves
+const draw=()=>{let p;do{p=[0,1,2,3,4];for(let i=4;i;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}}while(p.some((v,i)=>v===i));return p};
+
+// Personal code: giver + receiver, scrambled so that it can't be read at a glance (not real encryption)
+const B='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+const mix=(d,k)=>d.map(x=>{k=(k*75+74)%65537;return x^(k&255)});
+const sum=d=>d.reduce((a,x)=>(a*31+x)&255,7);
+function enc(from,to){const d=[...new TextEncoder().encode(from+'\n'+to)],k=rnd(65536);
+  let bits=[k>>8,k&255,...mix([sum(d),...d],k)].map(x=>x.toString(2).padStart(8,'0')).join('');
+  return 'SANTA-'+bits.match(/.{1,5}/g).map(x=>B[parseInt(x.padEnd(5,'0'),2)]).join('')}
+function dec(t){const m=/SANTA-([A-Z2-7]+)/i.exec(t);if(!m)return null;
+  const y=[...m[1].toUpperCase()].map(c=>B.indexOf(c).toString(2).padStart(5,'0')).join('').match(/.{8}/g)?.map(x=>parseInt(x,2))||[];
+  if(y.length<6)return null;
+  const [c,...d]=mix(y.slice(2),y[0]*256+y[1]);if(c!==sum(d))return null;
+  try{const p=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(d)).split('\n');return p.length===2?p:null}catch{return null}}
+const letter=i=>`${S.names[i]}, құпия Санта жеребесі тасталды!
+
+Кімге сыйлық дайындайтыныңды көру үшін сілтемені аш (ешкімге жіберме):
+${URL_}#${enc(S.names[i],S.names[S.to[i]])}${S.budget.trim()?'\n\nСыйлық бағасы: '+S.budget.trim():''}`;
+
+$('gifts').innerHTML=C.map(([a,b,r],i)=>`<button type="button" class="g" id="g${i}"><svg viewBox="0 0 160 158" aria-hidden="true"><path d="M18 148h134l6 8H26z" fill="#2b0d11" opacity=".22"/><path d="M18 62h124v90H18z" fill="${a}"/><path d="M112 62h30v90h-30z" fill="${b}"/><path d="M68 62h24v90H68z" fill="${r}"/><path d="M18 62h124v9H18z" fill="#2b0d11" opacity=".25"/><g class="lid"><path d="M80 36C62 2 30 4 34 22c3 13 28 15 46 14zM80 36c18-34 50-32 46-14-3 13-28 15-46 14z" fill="${r}" stroke="#2b0d11" stroke-opacity=".3" stroke-width="2"/><rect x="10" y="36" width="140" height="28" rx="4" fill="${a}"/><path d="M114 36h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-32z" fill="${b}"/><path d="M68 36h24v28H68z" fill="${r}"/><rect x="71" y="27" width="18" height="15" rx="5" fill="${r}" stroke="#2b0d11" stroke-opacity=".3" stroke-width="2"/></g></svg><b></b><small></small></button>`).join('');
+$('fields').innerHTML=C.map((_,i)=>`<label for="n${i}">${i+1}-қатысушы<input id="n${i}" maxlength="24" placeholder="Есімі"></label>`).join('')+'<label for="budget">Сыйлық бағасы (міндетті емес)<input id="budget" maxlength="40" placeholder="мысалы, 5 000 теңгеге дейін"></label>';
+
+function render(){
+  const on=!!S.to,n=S.seen.filter((k,i)=>k||S.sent[i]).length;
+  C.forEach((_,i)=>{const g=$('g'+i),k=S.seen[i];g.disabled=!on;g.classList.toggle('open',on&&(k>0||S.sent[i]>0));
+    g.querySelector('b').textContent=S.names[i].trim()||(i+1)+'-қатысушы';
+    g.querySelector('small').textContent=on?(k?k+' рет ашылды':S.sent[i]?'Жіберілді':'Күтіп тұр'):''});
+  $('msg').textContent=!on?'Хабарлама келсе, ішіндегі сілтемені аш. Ұйымдастырушы болсаң, бес есімді жазып, жеребе таста.':n<5?'Жеребе тасталды! Қорапты басып, иесіне хабарлама жібер.':'Барлық қорап таратылды. Енді сыйлық дайындайтын кез!';
+  $('count').textContent=`Таратылған қораптар: ${n} / 5`;
+  $('form').hidden=on;$('after').hidden=!on;
+}
+const sure=b=>{$('again').hidden=b;$('yes').hidden=$('no').hidden=!b};
+const fail=(t,i)=>{$('err').textContent=t;$('err').hidden=false;$('n'+i).focus()};
+
+$('form').addEventListener('input',()=>{S.names=C.map((_,i)=>$('n'+i).value);S.budget=$('budget').value;$('err').hidden=true;save();render()});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const v=S.names.map(x=>x.trim().replace(/\s+/g,' ')),low=v.map(x=>x.toLocaleLowerCase('kk'));
+  const empty=v.indexOf(''),dup=low.findIndex((x,i)=>low.indexOf(x)<i);
+  if(empty>=0)return fail(`${empty+1}-қатысушының есімін жазыңыз.`,empty);
+  if(dup>=0)return fail(`«${v[dup]}» есімі екі рет жазылған. Ажырату үшін тегінің бірінші әрпін қосыңыз.`,dup);
+  S.names=v;S.to=draw();S.seen=[0,0,0,0,0];S.sent=[0,0,0,0,0];sure(false);save();render();
+  scrollTo({top:0});$('g0').focus({preventScroll:true})});
+
+C.forEach((_,i)=>$('g'+i).addEventListener('click',()=>{cur=i;
+  $('dt').textContent=S.names[i];
+  $('q').textContent=S.seen[i]?'Бұл қорап осы телефоннан ашылған.':'Осы хабарламаны иесіне жібер. Өз қорабың болса, осы жерден аш.';
+  const t=letter(i);$('text').value=t;$('wa').href='https://wa.me/?text='+encodeURIComponent(t);$('copy').textContent='Көшіру';
+  $('ask').hidden=false;$('res').hidden=true;$('dlg').showModal()}));
+const mark=()=>{S.sent[cur]=1;save();render()};
+$('wa').addEventListener('click',mark);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('text').value);$('copy').textContent='Көшірілді';mark()}
+  catch{$('text').focus();$('text').select();$('q').textContent='Автоматты көшіру істемеді. Белгіленген мәтінді қолмен көшір.'}});
+function reveal(to,bud){$('who').textContent=to;$('bud').textContent=bud?'Сыйлық бағасы: '+bud:'';
+  $('ask').hidden=true;$('res').hidden=false;if(!$('dlg').open)$('dlg').showModal();$('hide').focus()}
+$('show').addEventListener('click',()=>{S.seen[cur]++;save();render();reveal(S.names[S.to[cur]],S.budget.trim())});
+const open=()=>{const p=dec($('cin').value);if(p){$('dt').textContent=p[0];$('cerr').hidden=true;$('cin').blur();reveal(p[1],'')}return p};
+$('cin').addEventListener('input',()=>{$('cerr').hidden=true;open()});
+$('code').addEventListener('submit',e=>{e.preventDefault();if(!open()){$('cerr').textContent='Код табылмады. Хабарламаны SANTA- деп басталатын жолымен бірге түгел көшір.';$('cerr').hidden=false;$('cin').focus()}});
+const close=()=>$('dlg').close();
+$('hide').addEventListener('click',close);$('back').addEventListener('click',close);
+$('dlg').addEventListener('close',()=>{$('who').textContent='';$('res').hidden=true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('dlg').open)close()});
+$('again').addEventListener('click',()=>{sure(true);$('no').focus()});
+$('no').addEventListener('click',()=>{sure(false);$('again').focus()});
+$('yes').addEventListener('click',()=>{S.to=null;S.seen=[0,0,0,0,0];S.sent=[0,0,0,0,0];sure(false);save();fill();render();$('n0').focus()});
+function fill(){S.names.forEach((x,i)=>$('n'+i).value=x);$('budget').value=S.budget}
+function start(d){let l;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(ok(d))S=d;else if(ok(l))S=l;S.sent??=[0,0,0,0,0];fill();render()}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+render();
+// Personal link: the code sits after # and is never sent to the hosting server
+const link=()=>{if(!/^#SANTA-/i.test(location.hash))return;$('cin').value=location.hash.slice(1);
+  if(open()){$('form').hidden=true;$('msg').textContent='Есімді ұмытып қалсаң, осы сілтемені қайта аш.'}
+  else{$('cerr').textContent='Сілтеме толық емес. Хабарламадағы сілтемені қайта басып көр.';$('cerr').hidden=false}};
+addEventListener('hashchange',link);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+link();
+}
+</script></body></html>
