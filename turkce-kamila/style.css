@@ -16,6 +16,10 @@ a{color:inherit;text-underline-offset:.2em}
 .btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(3px);box-shadow:0 0 0 #a8742c}
 .btn.sm{min-height:44px;padding:8px 18px;font-size:16px}
 #gl{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:none}.gl #gl{display:block}#gl.off{visibility:hidden}
+.poster{display:none;position:fixed;inset:0;height:100vh;height:100svh;background:url(img/hero-wide.webp) 50% 50%/cover}
+@media(max-aspect-ratio:21/20){.poster{background-image:url(img/hero-tall.webp)}}
+.gl .poster{display:block}.gl .poster[hidden],.ready .poster{display:none}
+#gl{opacity:0;transition:opacity .5s}.ready #gl{opacity:1}
 main{position:relative}
 .top{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;transition:color .3s;pointer-events:none}
 .top>*{pointer-events:auto}

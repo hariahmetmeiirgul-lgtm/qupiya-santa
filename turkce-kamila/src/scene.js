@@ -11,6 +11,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
+const pause = () => new Promise(r => setTimeout(r, 0));
 export async function createMachine(canvas, { small }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
@@ -74,6 +75,7 @@ export async function createMachine(canvas, { small }) {
     box(g, 9.4, .22, .5, M.enamelD, 0, 5.98, 2.6); rivets(g, -4.5, 4.5, 5.98, 2.86, 31);
     return g; });
 
+  await pause();
   // 0 · console
   const S = {};
   { const g = floors[0];
@@ -93,6 +95,7 @@ export async function createMachine(canvas, { small }) {
     S.kn = [0, 1, 2, 3].map(i => knob(d, .1, 1.15 + i * .5, .4, .16)); S.g0.push(gauge(d, .24, '', ['0', '1', '2'], 1.45, -.2, .1), gauge(d, .24, '', ['0', '1', '2'], 2.2, -.2, .1));
     lamp(g, 'a', -3.7, 4.1, .4, 1.05); lamp(g, 'b', 3.75, 3.95, .3, 1.1); lamp(g, 'c', 3.15, 5, -.6, .8); teaGlass(g, 3.05, 1.98, .1); }
 
+  await pause();
   // 1 · radio: tuning in to your level
   { const g = floors[1]; box(g, 6, .22, 2.2, M.wood, 0, 1.35, -.6); for (const x of [-2.7, 2.7]) for (const z of [-1.4, .2]) cyl(g, .07, 1.3, M.brass, x, .65, z, .11);
     box(g, 4.6, 2.7, 1.3, M.wood, 0, 2.83, -.8, .32); box(g, 4.3, 2.4, .08, M.woodD, 0, 2.83, -.16, .24);
@@ -104,6 +107,7 @@ export async function createMachine(canvas, { small }) {
     plate(g, 'СЫНАҚ САБАҚ', 1.9, 0, 1.35, .53, { num: '1' }); teaGlass(g, -2.6, 1.46, .1); lamp(g, 'b', -3.4, 4.5, .2); lamp(g, 'a', 3.3, 4.7, 0, .9);
     for (let i = 0; i < 5; i++) { const b = box(g, 1.1 - i * .06, .13, .75, [M.enamel, M.woodD, M.brass, M.enamelD, M.wood][i], 2.75, 1.53 + i * .135, -.8, .03); b.rotation.y = (i % 2 ? .12 : -.08) * i; } }
 
+  await pause();
   // 2 · television: the Zoom class
   { const g = floors[2]; box(g, 5.2, 3.9, 1.5, M.enamel, 0, 3, -.9, .35); box(g, 4.9, 3.6, .1, M.enamelD, 0, 3, -.15, .28); for (const x of [-2, 2]) { const l = cyl(g, .06, 1.2, M.brass, x, .55, -.6, .12); l.rotation.z = x > 0 ? .14 : -.14; }
     box(g, 4.25, 2.75, .12, M.brass, 0, 3.28, -.1, .26); box(g, 4.08, 2.58, .12, M.black, 0, 3.28, -.07, .22);
@@ -115,6 +119,7 @@ export async function createMachine(canvas, { small }) {
     S.tvled = bulb(g, .06, '#ff3b2a', -1.9, 1.55, -.06, 5); knob(g, .17, 1.35, 1.57, -.09); knob(g, .17, 1.9, 1.57, -.09); plate(g, 'ZOOM САБАҚ', 1.9, -.2, 1.57, -.08, { num: '2' });
     for (const s of [-1, 1]) { const an = cyl(g, .018, 1.3, M.steel, s * .45, 5.35, -.9, .018, 8); an.rotation.z = -s * .65; } cyl(g, .22, .12, M.brass, 0, 4.98, -.9); lamp(g, 'c', -3.6, 4.4, 0); lamp(g, 'a', 3.6, 4.6, .1, .9); }
 
+  await pause();
   // 3 · tape recorder: daily voice practice
   { const g = floors[3]; box(g, 6, .22, 2.2, M.wood, 0, 1.2, -.6); for (const x of [-2.7, 2.7]) for (const z of [-1.4, .2]) cyl(g, .07, 1.2, M.brass, x, .6, z, .11);
     box(g, 4.7, 3.7, 1, M.enamel, 0, 3.17, -.95, .16); box(g, 4.4, 3.4, .06, M.steel, 0, 3.17, -.43, .1); rivets(g, -2.05, 2.05, 4.75, -.39, 9);
@@ -126,6 +131,7 @@ export async function createMachine(canvas, { small }) {
     cyl(g, .3, .06, M.brass, 2.45, 1.35, .1); cyl(g, .025, .85, M.brass, 2.45, 1.75, .1); const mic = add(g, new THREE.Mesh(new THREE.CapsuleGeometry(.17, .3, 8, 24), M.steel), 2.45, 2.42, .12); mic.rotation.x = -.25; ring(g, .19, .02, M.brass, 2.45, 2.4, .12).rotation.x = PI / 2;
     S.clock = gauge(g, .42, '', ['9:00', '', '21:00'], -3.55, 4.6, -.9); lamp(g, 'a', 3.4, 4.5, .1, 1); }
 
+  await pause();
   // 4 · certificate press
   { const g = floors[4]; box(g, 5.4, 1.55, 1.9, M.enamel, 0, .78, -.7, .12); rivets(g, -2.5, 2.5, 1.42, .27, 17); rivets(g, -2.5, 2.5, .16, .27, 17); box(g, 4.7, .3, 1.3, M.brass, 0, 1.6, -.7, .08); S.rolls = [-.55, -.9].map(z => { const c = cyl(g, .13, 4.3, M.black, 0, 1.82, z, .13, 20); c.rotation.z = PI / 2; return c; });
     for (const x of [-2.45, 2.45]) { cyl(g, .1, 3.7, M.brass, x, 3.4, -.95); cyl(g, .2, .22, M.brass, x, 1.8, -.95); } box(g, 5.5, .32, .5, M.enamel, 0, 5.1, -.95);
@@ -134,6 +140,7 @@ export async function createMachine(canvas, { small }) {
     S.clip = new THREE.Plane(new V3(0, 1, 0), 0); renderer.localClippingEnabled = true; S.cert = add(g, new THREE.Mesh(new THREE.PlaneGeometry(4, 2.79), std({ map: ct, roughness: .8, side: 2, clippingPlanes: [S.clip], emissive: '#fff', emissiveMap: ct, emissiveIntensity: .16 })), 0, 0, -.72);
     S.cb = [...Array(12)].map((_, i) => bulb(g, .075, '#ffb050', i < 6 ? -2.45 : 2.45, 2.25 + (i % 6) * .48, -.8, 4)); plate(g, 'СЕРТИФИКАТ', 1.9, 0, .8, .28, { num: '4' }); const w = new THREE.Group(); w.position.set(2.95, .95, -.3); w.rotation.y = PI / 2; ring(w, .42, .045, M.brass, 0, 0, 0); for (let i = 0; i < 3; i++) { const b = box(w, .05, .82, .05, M.brass, 0, 0, 0, .01); b.rotation.z = i * PI / 3; } g.add(w); S.wheel = w; lamp(g, 'b', -3.6, 4.5, .2); lamp(g, 'c', 3.6, 4.35, .2); }
 
+  await pause();
   // ---------- the tower itself ----------
   const ext = new THREE.Group(); scene.add(ext); const TOP = 5 * FL, R = 5.75, cut = .92;
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 20), new THREE.ShaderMaterial({ side: 1, depthWrite: false, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float h=normalize(p).y;vec3 c=mix(vec3(.062,.018,.04),vec3(.018,.016,.05),smoothstep(-.06,.16,h));c=mix(c,vec3(.004,.004,.014),smoothstep(.1,.6,h));gl_FragColor=vec4(c,1.);}' })); ext.add(sky);
@@ -153,6 +160,7 @@ export async function createMachine(canvas, { small }) {
       const q = c.createLinearGradient(0, Y, 0, h); q.addColorStop(0, '#170a16'); q.addColorStop(1, '#050308'); c.fillStyle = q; c.fillRect(0, Y, w, h - Y); for (let i = 0; i < 900; i++) { c.fillStyle = ['#ffb35a', '#ff8d48', '#a88cff'][i % 3]; const y = Math.pow(T.rnd(), 2) * 170; c.globalAlpha = .34 * (1 - y / 180); c.fillRect(T.rnd() * w, Y + y, 8 + T.rnd() * 26, 1.6); } });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(330, 41), new THREE.MeshBasicMaterial({ map: sk, transparent: true, color: new THREE.Color(1.5, 1.5, 1.5) })); m.position.set(0, -4, -80); ext.add(m); const sea = new THREE.Mesh(new THREE.PlaneGeometry(400, 80), new THREE.MeshBasicMaterial({ color: '#050308' })); sea.position.set(0, -64, -80.2); ext.add(sea); }
 
+  await pause();
   // ---------- lights ----------
   const key = new THREE.SpotLight('#ffbd7d', 0, 16, .72, .75, 1.7); key.castShadow = true; key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 5; key.shadow.camera.near = 1; key.shadow.camera.far = 16; scene.add(key, key.target);
   const fill = new THREE.PointLight('#7f9bff', 0, 14, 1.6), glow = new THREE.PointLight('#ff5a2a', 0, 6, 1.8); scene.add(fill, glow);
@@ -202,6 +210,10 @@ export async function createMachine(canvas, { small }) {
     if (out > 0) { const p = S.flag.geometry.attributes.position; for (let n = 0; n < p.count; n++) { const x = p.getX(n) + 2.1; p.setZ(n, Math.sin(x * 1.9 - time * 4 * k) * .13 * x * .5); } p.needsUpdate = true; S.flag.geometry.computeVertexNormals(); }
     comp.render();
   }
+  // compile shaders and upload textures in small steps so nothing stalls while scrolling
+  const maps = new Set(); scene.traverse(o => { const q = o.material; if (q) for (const k of ['map', 'emissiveMap', 'bumpMap', 'roughnessMap']) q[k]?.image && maps.add(q[k]); });
+  let n = 0; for (const t of maps) { renderer.initTexture(t); if (++n % 4 === 0) await pause(); }
+  renderer.setRenderTarget(rt); await renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
   return { render, resize, hitStart, ptr, setDpr: v => { dpr = v; resize(); }, get dpr() { return dpr; }, bloom,
     btnScreen: () => { const v = S.btn.getWorldPosition(new V3()).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; } };
 }
